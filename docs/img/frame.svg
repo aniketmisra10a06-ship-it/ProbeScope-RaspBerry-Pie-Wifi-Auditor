@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 470" font-family="DejaVu Sans, Arial, sans-serif">
+<rect width="1200" height="470" fill="#0b1220"/>
+<text x="40" y="50" fill="#dbe7ff" font-size="26" font-weight="700">Anatomy of a probe request</text>
+<text x="40" y="76" fill="#8aa0c4" font-size="14">A management frame (type 0, subtype 4) that is broadcast in the clear – no association needed to hear it.</text>
+<g font-size="13" font-weight="700" text-anchor="middle">
+<rect x="40" y="110" width="230" height="86" rx="8" fill="#16213a" stroke="#60a5fa" stroke-width="2"/><text x="155" y="140" fill="#60a5fa">Radiotap header</text><text x="155" y="162" fill="#8aa0c4" font-size="12" font-weight="400">added by the adapter driver</text><text x="155" y="180" fill="#dbe7ff" font-size="12" font-weight="400">RSSI (dBm) · freq · rate</text>
+<rect x="270" y="110" width="410" height="86" rx="8" fill="#16213a" stroke="#a78bfa" stroke-width="2"/><text x="475" y="140" fill="#a78bfa">802.11 MAC header</text><text x="475" y="162" fill="#8aa0c4" font-size="12" font-weight="400">Frame Control: type=0 subtype=4</text><text x="475" y="180" fill="#dbe7ff" font-size="12" font-weight="400">addr1 = ff:ff:ff:ff:ff:ff (broadcast)</text>
+<rect x="680" y="110" width="270" height="86" rx="8" fill="#2a2113" stroke="#fbbf24" stroke-width="2.5"/><text x="815" y="140" fill="#fbbf24">SSID element (ID 0)</text><text x="815" y="162" fill="#dbe7ff" font-size="12" font-weight="400">"HomeNet_2G" → directed probe</text><text x="815" y="180" fill="#dbe7ff" font-size="12" font-weight="400">length 0 → wildcard probe</text>
+<rect x="950" y="110" width="210" height="86" rx="8" fill="#16213a" stroke="#4b5d86" stroke-width="2"/><text x="1055" y="140" fill="#8aa0c4">Other elements</text><text x="1055" y="162" fill="#8aa0c4" font-size="12" font-weight="400">supported rates, HT/VHT caps</text><text x="1055" y="180" fill="#8aa0c4" font-size="12" font-weight="400">(ignored by ProbeScope)</text>
+</g>
+<!-- address zoom -->
+<path d="M475 196 L475 236" stroke="#a78bfa" stroke-width="2"/>
+<g font-size="12" text-anchor="middle">
+<rect x="270" y="236" width="410" height="52" rx="8" fill="#111a2c" stroke="#a78bfa"/>
+<text x="475" y="258" fill="#dbe7ff" font-weight="700">addr2 (transmitter) = da:a1:19:3c:07:5e</text>
+<text x="475" y="278" fill="#8aa0c4">first octet 0xda → bit 0x02 set = randomised (private) MAC</text></g>
+<path d="M815 196 L815 236" stroke="#fbbf24" stroke-width="2"/>
+<g font-size="12" text-anchor="middle"><rect x="700" y="236" width="230" height="52" rx="8" fill="#111a2c" stroke="#fbbf24"/><text x="815" y="258" fill="#dbe7ff" font-weight="700">SSID = a network it remembers</text><text x="815" y="278" fill="#8aa0c4">sanitised, ≤ 32 bytes, stored by mode</text></g>
+<path d="M155 196 V236" stroke="#60a5fa" stroke-width="2"/>
+<g font-size="12" text-anchor="middle"><rect x="40" y="236" width="230" height="52" rx="8" fill="#111a2c" stroke="#60a5fa"/><text x="155" y="258" fill="#dbe7ff" font-weight="700">dBm_AntSignal = −61</text><text x="155" y="278" fill="#8aa0c4">≈ 10 m (±50 %) → "mid" zone</text></g>
+<!-- what we keep -->
+<rect x="40" y="320" width="1120" height="120" rx="12" fill="#111a2c" stroke="#22304a"/>
+<text x="64" y="350" fill="#dbe7ff" font-size="15" font-weight="700">What ProbeScope keeps</text>
+<g font-size="13">
+<text x="64" y="378" fill="#2dd4bf">✔ timestamp</text><text x="200" y="378" fill="#2dd4bf">✔ RSSI</text><text x="300" y="378" fill="#2dd4bf">✔ channel</text><text x="420" y="378" fill="#2dd4bf">✔ SSID (full / hash / none)</text><text x="680" y="378" fill="#2dd4bf">✔ keyed daily pseudonym</text><text x="920" y="378" fill="#2dd4bf">✔ MAC-randomised flag</text>
+<text x="64" y="410" fill="#fb7185">✘ raw MAC address</text><text x="300" y="410" fill="#fb7185">✘ cross-day device identity</text><text x="600" y="410" fill="#fb7185">✘ per-device position</text><text x="880" y="410" fill="#fb7185">✘ packet payloads</text></g>
+</svg>

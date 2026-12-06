@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "probescope"
+version = "0.1.0"
+description = "Privacy-first passive Wi-Fi probe-request logger for Raspberry Pi: Scapy capture, SQLite, matplotlib and Folium."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+keywords = ["wifi", "scapy", "raspberry-pi", "probe-request", "folium", "iot", "footfall"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: POSIX :: Linux",
+  "Topic :: System :: Networking :: Monitoring",
+]
+dependencies = ["scapy>=2.5", "folium>=0.15", "matplotlib>=3.7"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "ruff>=0.4"]
+
+[project.scripts]
+probescope = "probescope.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/YOUR-USERNAME/probescope"
+Issues = "https://github.com/YOUR-USERNAME/probescope/issues"
+
+[tool.setuptools.packages.find]
+include = ["probescope*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["B905"]

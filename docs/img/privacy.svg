@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" font-family="DejaVu Sans, Arial, sans-serif">
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#fbbf24"/></marker></defs>
+<rect width="1200" height="500" fill="#0b1220"/>
+<text x="40" y="50" fill="#dbe7ff" font-size="26" font-weight="700">Privacy by design: daily-rotating pseudonyms</text>
+<text x="40" y="76" fill="#8aa0c4" font-size="14">The same phone looks like a different device every day, and nobody without the secret key can reverse or link IDs.</text>
+<g font-size="13" font-weight="700" text-anchor="middle">
+<rect x="40" y="130" width="200" height="90" rx="10" fill="#111a2c" stroke="#4b5d86"/><text x="140" y="165" fill="#dbe7ff">MAC address</text><text x="140" y="188" fill="#8aa0c4" font-size="12" font-weight="400">da:a1:19:3c:07:5e</text><text x="140" y="206" fill="#fb7185" font-size="11" font-weight="400">memory only</text>
+<rect x="40" y="260" width="200" height="90" rx="10" fill="#111a2c" stroke="#4b5d86"/><text x="140" y="295" fill="#dbe7ff">secret.key</text><text x="140" y="318" fill="#8aa0c4" font-size="12" font-weight="400">32 random bytes, chmod 600</text><text x="140" y="336" fill="#8aa0c4" font-size="11" font-weight="400">never leaves the Pi</text>
+<rect x="320" y="260" width="230" height="90" rx="10" fill="#111a2c" stroke="#a78bfa"/><text x="435" y="292" fill="#a78bfa">day salt</text><text x="435" y="316" fill="#dbe7ff" font-size="12" font-weight="400">HMAC(secret, "day:2026-12-04")</text><text x="435" y="336" fill="#8aa0c4" font-size="11" font-weight="400">changes at 00:00 UTC</text>
+<rect x="630" y="170" width="250" height="110" rx="12" fill="#2a2113" stroke="#fbbf24" stroke-width="2.5"/><text x="755" y="205" fill="#fbbf24">HMAC-SHA256</text><text x="755" y="229" fill="#dbe7ff" font-size="12" font-weight="400">key = day salt, msg = MAC</text><text x="755" y="250" fill="#dbe7ff" font-size="12" font-weight="400">keep first 12 hex chars</text>
+<rect x="960" y="170" width="200" height="110" rx="12" fill="#111a2c" stroke="#2dd4bf" stroke-width="2"/><text x="1060" y="205" fill="#2dd4bf">Device ID</text><text x="1060" y="232" fill="#dbe7ff" font-size="14">7f3a9c01b2de</text><text x="1060" y="256" fill="#8aa0c4" font-size="11" font-weight="400">stored in SQLite</text></g>
+<g stroke="#fbbf24" stroke-width="2.5" fill="none"><path d="M240 175 H628" marker-end="url(#a)"/><path d="M550 305 H590 V235 H628" marker-end="url(#a)"/><path d="M880 225 H958" marker-end="url(#a)"/><path d="M240 305 H318" marker-end="url(#a)"/></g>
+<!-- rotation -->
+<rect x="40" y="385" width="1120" height="95" rx="12" fill="#111a2c" stroke="#22304a"/>
+<g font-size="13"><text x="64" y="414" fill="#dbe7ff" font-weight="700">Same phone, three days:</text>
+<text x="64" y="444" fill="#2dd4bf">Mon  7f3a9c01b2de</text><text x="330" y="444" fill="#a78bfa">Tue  c41d08e7a950</text><text x="600" y="444" fill="#fbbf24">Wed  0be2f61d4a37</text>
+<text x="880" y="444" fill="#8aa0c4">→ cannot be joined</text>
+<text x="64" y="466" fill="#8aa0c4" font-size="12">A plain SHA-256 of a MAC can be brute-forced (only 2⁴⁸ possibilities); keyed HMAC with a secret cannot.</text></g>
+</svg>

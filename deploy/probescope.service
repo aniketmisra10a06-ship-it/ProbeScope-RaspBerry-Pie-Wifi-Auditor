@@ -1,0 +1,24 @@
+[Unit]
+Description=ProbeScope Wi-Fi probe-request logger
+After=network.target
+
+[Service]
+Type=simple
+# Edit paths, interface, sensor id and coordinates. Run `probescope capture ... --yes` once by hand first.
+ExecStart=/opt/probescope/.venv/bin/probescope capture --iface wlan1 --enable-monitor \
+  --sensor-id my-sensor --lat 0.0 --lon 0.0 --ssid-mode hash --retention-days 14 --yes
+Environment=PROBESCOPE_HOME=/var/lib/probescope
+StateDirectory=probescope
+Restart=on-failure
+RestartSec=10
+# Needs raw packet capture and interface configuration, nothing else.
+CapabilityBoundingSet=CAP_NET_RAW CAP_NET_ADMIN
+AmbientCapabilities=CAP_NET_RAW CAP_NET_ADMIN
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/var/lib/probescope
+
+[Install]
+WantedBy=multi-user.target

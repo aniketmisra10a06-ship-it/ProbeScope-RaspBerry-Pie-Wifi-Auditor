@@ -1,0 +1,24 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# runtime data – never commit
+*.db
+*.db-wal
+*.db-shm
+secret.key
+.probescope/
+report/
+charts/
+map.html
+probes.csv
+node_modules/
+.DS_Store

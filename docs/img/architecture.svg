@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" font-family="DejaVu Sans, Arial, sans-serif">
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#60a5fa"/></marker>
+<marker id="ap" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#fbbf24"/></marker></defs>
+<rect width="1200" height="600" fill="#0b1220"/>
+<text x="40" y="50" fill="#dbe7ff" font-size="26" font-weight="700">How ProbeScope works – data flow</text>
+<text x="40" y="76" fill="#8aa0c4" font-size="14">Raw MAC addresses exist only in memory, between the radio and the anonymiser.</text>
+<!-- phones -->
+<g><rect x="40" y="170" width="110" height="200" rx="16" fill="#111a2c" stroke="#4b5d86" stroke-width="2"/><rect x="52" y="190" width="86" height="150" rx="4" fill="#0e1a30"/><circle cx="95" cy="355" r="6" fill="#22304a"/>
+<g fill="none" stroke="#2dd4bf" stroke-width="2.4"><path d="M70 250 q25 -22 50 0"/><path d="M78 262 q17 -14 34 0"/></g><circle cx="95" cy="274" r="3.5" fill="#2dd4bf"/></g>
+<text x="95" y="400" text-anchor="middle" fill="#dbe7ff" font-size="14" font-weight="700">Nearby phones</text>
+<text x="95" y="418" text-anchor="middle" fill="#8aa0c4" font-size="12">probe requests</text>
+<text x="95" y="434" text-anchor="middle" fill="#8aa0c4" font-size="12">"who is HomeNet?"</text>
+<!-- boxes -->
+<g font-size="14" font-weight="700" text-anchor="middle">
+<rect x="210" y="190" width="150" height="160" rx="12" fill="#111a2c" stroke="#2dd4bf" stroke-width="2"/><text x="285" y="222" fill="#2dd4bf">Monitor-mode</text><text x="285" y="240" fill="#2dd4bf">adapter</text><text x="285" y="272" fill="#8aa0c4" font-size="12" font-weight="400">channel hopper</text><text x="285" y="290" fill="#8aa0c4" font-size="12" font-weight="400">1 / 6 / 11 …</text><text x="285" y="318" fill="#8aa0c4" font-size="12" font-weight="400">Radiotap + 802.11</text>
+<rect x="420" y="190" width="150" height="160" rx="12" fill="#111a2c" stroke="#a78bfa" stroke-width="2"/><text x="495" y="222" fill="#a78bfa">Scapy parser</text><text x="495" y="262" fill="#8aa0c4" font-size="12" font-weight="400">BPF: type mgt</text><text x="495" y="280" fill="#8aa0c4" font-size="12" font-weight="400">subtype probe-req</text><text x="495" y="308" fill="#8aa0c4" font-size="12" font-weight="400">→ MAC · SSID · RSSI</text><text x="495" y="326" fill="#8aa0c4" font-size="12" font-weight="400">channel · time</text>
+<rect x="630" y="170" width="170" height="200" rx="12" fill="#1a1626" stroke="#fbbf24" stroke-width="2.5"/><text x="715" y="202" fill="#fbbf24">Anonymiser</text><text x="715" y="240" fill="#dbe7ff" font-size="12" font-weight="400">HMAC(daily key, MAC)</text><text x="715" y="262" fill="#8aa0c4" font-size="12" font-weight="400">→ 12-hex pseudonym</text><text x="715" y="292" fill="#dbe7ff" font-size="12" font-weight="400">SSID: full / hash / none</text><text x="715" y="320" fill="#dbe7ff" font-size="12" font-weight="400">dedupe · min-RSSI</text><text x="715" y="348" fill="#fbbf24" font-size="12">raw MAC discarded</text>
+<rect x="860" y="190" width="140" height="160" rx="12" fill="#111a2c" stroke="#60a5fa" stroke-width="2"/><text x="930" y="222" fill="#60a5fa">SQLite</text><text x="930" y="258" fill="#8aa0c4" font-size="12" font-weight="400">ts · device · ssid</text><text x="930" y="276" fill="#8aa0c4" font-size="12" font-weight="400">rssi · channel</text><text x="930" y="294" fill="#8aa0c4" font-size="12" font-weight="400">sensor · lat/lon</text><text x="930" y="326" fill="#fb7185" font-size="12" font-weight="400">auto-purge (14 d)</text>
+</g>
+<g stroke="#60a5fa" stroke-width="2.5" fill="none"><path d="M150 270 H208" marker-end="url(#a)"/><path d="M360 270 H418" marker-end="url(#a)"/><path d="M570 270 H628" marker-end="url(#a)"/><path d="M800 270 H858" marker-end="url(#a)"/></g>
+<text x="180" y="256" fill="#8aa0c4" font-size="11" text-anchor="middle">2.4 GHz</text>
+<text x="390" y="256" fill="#8aa0c4" font-size="11" text-anchor="middle">frames</text>
+<text x="600" y="256" fill="#8aa0c4" font-size="11" text-anchor="middle">RawProbe</text>
+<text x="830" y="256" fill="#8aa0c4" font-size="11" text-anchor="middle">Probe</text>
+<!-- GPS -->
+<rect x="630" y="450" width="170" height="60" rx="10" fill="#111a2c" stroke="#fbbf24" stroke-dasharray="5 4"/><text x="715" y="476" text-anchor="middle" fill="#fbbf24" font-size="13" font-weight="700">GPS / fixed lat-lon</text><text x="715" y="494" text-anchor="middle" fill="#8aa0c4" font-size="11">gpsd or --lat/--lon</text>
+<path d="M715 450 V372" stroke="#fbbf24" stroke-width="2" fill="none" marker-end="url(#ap)"/>
+<!-- outputs -->
+<path d="M930 350 V420" stroke="#60a5fa" stroke-width="2.5" fill="none" marker-end="url(#a)"/>
+<g font-size="13" font-weight="700" text-anchor="middle">
+<rect x="820" y="430" width="120" height="90" rx="10" fill="#111a2c" stroke="#2dd4bf"/><text x="880" y="462" fill="#2dd4bf">matplotlib</text><text x="880" y="482" fill="#8aa0c4" font-size="11" font-weight="400">charts (PNG)</text>
+<rect x="955" y="430" width="120" height="90" rx="10" fill="#111a2c" stroke="#a78bfa"/><text x="1015" y="462" fill="#a78bfa">Folium</text><text x="1015" y="482" fill="#8aa0c4" font-size="11" font-weight="400">map (HTML)</text>
+<rect x="1090" y="430" width="100" height="90" rx="10" fill="#111a2c" stroke="#fb7185"/><text x="1140" y="462" fill="#fb7185">CSV</text><text x="1140" y="482" fill="#8aa0c4" font-size="11" font-weight="400">export</text></g>
+<path d="M930 420 H880 V428 M930 420 H1015 V428 M930 420 H1140 V428" stroke="#60a5fa" stroke-width="2" fill="none"/>
+<rect x="40" y="470" width="540" height="90" rx="10" fill="#111a2c" stroke="#22304a"/>
+<text x="60" y="498" fill="#dbe7ff" font-size="13" font-weight="700">Hardware-free path</text>
+<text x="60" y="520" fill="#8aa0c4" font-size="12">probescope capture --pcap sample.pcap feeds the same parser →</text>
+<text x="60" y="540" fill="#8aa0c4" font-size="12">anonymiser → SQLite chain, so tests and demos need no radio.</text>
+</svg>
